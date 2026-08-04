@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home Dashboard with Sarawak Energy Bill Pay</title>
+  <style>
+    /* Reset & Base Styling */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      background-color: #121215;
+      color: #ffffff;
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.5;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* --- SENIOR-FRIENDLY HIGH CONTRAST LIGHT MODE OVERRIDES --- */
+    body.light-mode {
+      background-color: #f1f5f9;
+      color: #020617;
+    }
+    
+    body.light-mode .sidebar {
+      background-color: #ffffff;
+      border-right: 2px solid #cbd5e1;
+    }
+    
+    body.light-mode .brand {
+      color: #020617;
+    }
+    
+    body.light-mode .nav-item {
+      color: #334155;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    
+    body.light-mode .nav-item:hover {
+      background-color: #e2e8f0;
+      color: #020617;
+    }
+    
+    body.light-mode .nav-item.active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    
+    body.light-mode .nav-item.seb-nav.active {
+      background-color: #dc2626;
+      color: #ffffff;
+    }
+    
+    body.light-mode .nav-item.ai-nav.active {
+      background-color: #7c3aed;
+      color: #ffffff;
+    }
+
+    body.light-mode .home-room-card, 
+    body.light-mode .room-manage-card,
+    body.light-mode .stat-card, 
+    body.light-mode .setting-item,
+    body.light-mode .modal-card,
+    body.light-mode .analytics-card,
+    body.light-mode .profile-card,
+    body.light-mode .eco-impact-card,
+    body.light-mode .ai-card,
+    body.light-mode .seb-card,
+    body.light-mode .ai-console-card {
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #020617;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    body.light-mode .stat-card span,
+    body.light-mode .summary-item label,
+    body.light-mode .bar-label,
+    body.light-mode .section-label,
+    body.light-mode .room-meta,
+    body.light-mode .appliance-item,
+    body.light-mode .header p,
+    body.light-mode .seb-account-row span,
+    body.light-mode .seb-history-table th,
+    body.light-mode .ai-setting-row div div:last-child,
+    body.light-mode label {
+      color: #334155 !important;
+      font-weight: 600 !important;
+    }
+
+    body.light-mode .header h1 {
+      color: #020617 !important;
+    }
+
+    body.light-mode .stat-card h2 {
+      color: #020617 !important;
+    }
+
+    body.light-mode .summary-item span#summary-avg-watts {
+      color: #020617 !important;
+    }
+
+    body.light-mode .timeframe-selector {
+      background-color: #e2e8f0;
+      border: 1px solid #cbd5e1;
+    }
+
+    body.light-mode .timeframe-btn {
+      color: #334155;
+      font-weight: 700;
+    }
+
+    body.light-mode .timeframe-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+
+    body.light-mode .bar-track {
+      background-color: #e2e8f0;
+    }
+
+    body.light-mode .bar-fill {
+      background-color: #d97706;
+    }
+
+    body.light-mode .bar-fill.eco-mode {
+      background-color: #059669;
+      box-shadow: 0 0 10px rgba(5, 150, 105, 0.4);
+    }
+
+    /* Banners in Light Mode */
+    body.light-mode .eco-hero {
+      background: #ecfdf5;
+      border: 2px solid #059669;
+      color: #064e3b;
+    }
+    body.light-mode .eco-hero p {
+      color: #047857 !important;
+      font-weight: 600 !important;
+    }
+    body.light-mode .eco-hero.active {
+      border-color: #047857;
+      box-shadow: 0 0 20px rgba(5, 150, 105, 0.25);
+    }
+
+    body.light-mode .seb-hero {
+      background: #fef2f2;
+      border: 2px solid #dc2626;
+      color: #7f1d1d;
+    }
+    body.light-mode .seb-hero p {
+      color: #991b1b !important;
+      font-weight: 600 !important;
+    }
+    body.light-mode .seb-hero strong {
+      color: #7f1d1d !important;
+    }
+
+    body.light-mode .seb-method-btn {
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: #334155;
+      font-weight: 700;
+    }
+    body.light-mode .seb-method-btn.active {
+      background-color: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    body.light-mode .ai-hero {
+      background: #f5f3ff;
+      border: 2px solid #7c3aed;
+      color: #3b0764;
+    }
+    body.light-mode .ai-hero p {
+      color: #5b21b6 !important;
+      font-weight: 600 !important;
+    }
+
+    body.light-mode .ai-chat-box {
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+    }
+    body.light-mode .chat-msg.ai {
+      background-color: #f3e8ff;
+      color: #3b0764;
+      border: 1.5px solid #a855f7;
+      font-weight: 600;
+    }
+    body.light-mode .chat-msg.user {
+      background-color: #e2e8f0;
+      color: #020617;
+      font-weight: 600;
+    }
+
+    body.light-mode .ai-input-field,
+    body.light-mode .ai-select {
+      background-color: #ffffff;
+      border: 2px solid #94a3b8;
+      color: #020617;
+      font-weight: 600;
+    }
+    body.light-mode .ai-input-field::placeholder {
+      color: #64748b;
+    }
+
+    body.light-mode .btn-secondary-light {
+      background-color: #ffffff !important;
+      border: 2px solid #64748b !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+    body.light-mode .btn-secondary-light:hover {
+      background-color: #f1f5f9 !important;
+    }
+
+    body.light-mode .seb-history-table th,
+    body.light-mode .seb-history-table td {
+      border-bottom-color: #cbd5e1;
+      color: #020617;
+    }
+
+    body.light-mode .seb-account-row,
+    body.light-mode .ai-setting-row,
+    body.light-mode .appliance-list,
+    body.light-mode .analytics-summary {
+      border-bottom-color: #cbd5e1;
+      border-top-color: #cbd5e1;
+    }
+
+    /* Toggle switch contrast in light mode */
+    body.light-mode .slider {
+      background-color: #94a3b8;
+    }
+
+    body.light-mode .room-icon-box.off {
+      background-color: #e2e8f0;
+      color: #64748b;
+    }
+
+    body.light-mode .status-dot {
+      background-color: #94a3b8;
+    }
+    body.light-mode .status-dot.active {
+      background-color: #d97706;
+    }
+
+    body.light-mode .home-room-card.active-room {
+      border: 2px solid #d97706;
+    }
+
+    body.light-mode .btn-delete-room {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      color: #dc2626;
+      font-weight: 700;
+    }
+    body.light-mode .btn-delete-room:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    body.light-mode .modal-overlay {
+      background-color: rgba(15, 23, 42, 0.7);
+    }
+
+    body.light-mode #view-seb-pay header h1 { color: #dc2626 !important; }
+    body.light-mode #view-ai-settings header h1 { color: #6d28d9 !important; }
+    body.light-mode #view-eco header h1 { color: #059669 !important; }
+
+    /* --- SIDEBAR NAVIGATION --- */
+    .sidebar {
+      width: 240px;
+      background-color: #17171b;
+      padding: 28px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      border-right: 1px solid #222228;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      padding-left: 8px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background-color: #f59e0b;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #121215;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      color: #9ca3af;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-item:hover {
+      background-color: #222228;
+      color: #ffffff;
+    }
+
+    .nav-item.active {
+      background-color: #2d2316;
+      color: #f59e0b;
+    }
+
+    .nav-item.seb-nav.active {
+      background-color: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+    }
+
+    .nav-item.ai-nav.active {
+      background-color: rgba(139, 92, 246, 0.15);
+      color: #a78bfa;
+    }
+
+    /* Main Container */
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      max-width: 1080px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .header {
+      margin-bottom: 28px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      color: #f59e0b;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    /* Stats Grid */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background-color: #1b1b1f;
+      border: 1px solid #26262c;
+      border-radius: 20px;
+      padding: 22px 24px;
+    }
+
+    .stat-card span {
+      color: #9ca3af;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-card h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-top: 8px;
+      transition: color 0.3s ease;
+    }
+
+    /* Energy Analytics */
+    .analytics-card {
+      background-color: #1b1b1f;
+      border: 1px solid #26262c;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .analytics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .analytics-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .timeframe-selector {
+      display: flex;
+      background-color: #121215;
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      border: 1px solid #26262c;
+    }
+
+    .timeframe-btn {
+      background: none;
+      border: none;
+      color: #9ca3af;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .timeframe-btn.active {
+      background-color: #f59e0b;
+      color: #121215;
+    }
+
+    .analytics-summary {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #26262c;
+    }
+
+    .summary-item label {
+      display: block;
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .summary-item span {
+      font-size: 22px;
+      font-weight: 800;
+      color: #f59e0b;
+      transition: color 0.3s ease;
+    }
+
+    .bar-chart-container {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 150px;
+      padding-top: 20px;
+    }
+
+    .bar-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .bar-track {
+      width: 100%;
+      max-width: 38px;
+      background-color: #222228;
+      border-radius: 6px;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 100%;
+      background-color: #f59e0b;
+      border-radius: 6px 6px 0 0;
+      transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .bar-fill.eco-mode {
+      background-color: #10b981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+    }
+
+    .bar-label {
+      font-size: 12px;
+      color: #9ca3af;
+      font-weight: 700;
+    }
+
+    .section-label {
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      color: #9ca3af;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* Home View Grid */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .home-room-card {
+      background-color: #1b1b1f;
+      border: 1px solid #26262c;
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 230px;
+      transition: border-color 0.3s ease;
+    }
+
+    .home-room-card.active-room {
+      border-color: #3b3121;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .room-icon-box {
+      width: 46px;
+      height: 46px;
+      background-color: #2b2419;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f59e0b;
+    }
+
+    .room-icon-box.off {
+      background-color: #222228;
+      color: #6b7280;
+    }
+
+    .room-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .room-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .room-status-count {
+      color: #f59e0b;
+      font-weight: 700;
+    }
+
+    .room-status-count.off {
+      color: #6b7280;
+    }
+
+    .room-wattage {
+      color: #f59e0b;
+      font-weight: 700;
+      transition: color 0.3s ease;
+    }
+
+    .appliance-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid #26262c;
+      padding-top: 14px;
+    }
+
+    .appliance-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #374151;
+    }
+
+    .status-dot.active {
+      background-color: #f59e0b;
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
+    }
+
+    /* Switch Toggles */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #374151;
+      transition: .3s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #f59e0b;
+    }
+
+    body.light-mode input:checked + .slider {
+      background-color: #d97706;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    /* ECO OPTIMIZER HERO & PULSE ANIMATION */
+    .eco-hero {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 78, 59, 0.25) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 24px;
+      padding: 36px 32px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eco-hero.active {
+      border-color: #10b981;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+      animation: ecoPulse 2s infinite ease-in-out;
+    }
+
+    @keyframes ecoPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+      70% { box-shadow: 0 0 20px 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .eco-impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .eco-impact-card {
+      background-color: #1b1b1f;
+      border: 1px solid #26262c;
+      border-radius: 18px;
+      padding: 20px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* SARAWAK ENERGY / SEB STYLES */
+    .seb-hero {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(153, 27, 27, 0.25) 100%);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .seb-logo-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .seb-badge {
+      background-color: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid #ef4444;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    body.light-mode .seb-badge {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border-color: #dc2626;
+    }
+
+    .seb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .seb-card {
+      background-color: #1b1b1f;
+      border: 1px solid #26262c;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .seb-card-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #f87171;
+    }
+
+    body.light-mode .seb-card-title {
+      color: #dc2626;
+    }
+
+    .seb-account-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #26262c;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .seb-account-row:last-child {
+      border-bottom: none;
+    }
+
+    .seb-pay-btn {
+      width: 100%;
+      background-color: #ef4444;
+      color: #ffffff;
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      margin-top: 16px;
+    }
+
+    .seb-pay-btn:hover {
+      background-color: #dc2626;
+    }
+
+    .seb-pay-btn:disabled {
+      background-color: #374151;
+      cursor: not-allowed;
+      color: #9ca3af;
+    }
+
+    .seb-method-selector {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .seb-method-btn {
+      flex: 1;
+      padding: 12px;
+      background-color: #121215;
+      border: 1px solid #2b2b32;
+      border-radius: 10px;
+      color: #9ca3af;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .seb-method-btn.active {
+      border-color: #ef4444;
+      color: #ffffff;
+      background-color: rgba(239, 68, 68, 0.15);
+    }
+
+    .seb-history-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .seb-history-table th, .seb-history-table td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #26262c;
+    }
+
+    .seb-history-table th {
+      color: #9ca3af;
+      font-weight: 700;
+    }
+
+    .status-badge-paid {
+      background-color: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    body.light-mode .status-badge-paid {
+      background-color: #d1fae5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    /* AI Hub */
+    .ai-hero {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(76, 29, 149, 0.3) 100%);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+
+    .ai-settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .ai-card {
+      background-color: #1b1b1f;
+      border: 1px solid #26262c;
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .ai-card-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #a78bfa;
+    }
+
+    body.light-mode .ai-card-title {
+      color: #6d28d9;
+    }
+
+    .ai-setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #26262c;
+    }
+
+    .ai-setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .ai-select {
+      background-color: #121215;
+      border: 1px solid #2b2b32;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .ai-console-card {
+      background-color: #1b1b1f;
+      border: 1px solid #26262c;
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .ai-chat-box {
+      background-color: #121215;
+      border: 1px solid #26262c;
+      border-radius: 12px;
+      height: 200px;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .chat-msg {
+      max-width: 85%;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .chat-msg.ai {
+      background-color: #2e1065;
+      color: #ddd6fe;
+      border: 1px solid #7c3aed;
+      align-self: flex-start;
+    }
+
+    .chat-msg.user {
+      background-color: #27272a;
+      color: #ffffff;
+      align-self: flex-end;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .ai-input-field {
+      flex: 1;
+      background-color: #121215;
+      border: 1px solid #2b2b32;
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .btn-ai-send {
+      background-color: #8b5cf6;
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    /* Rooms Management Cards & Delete Room */
+    .rooms-manage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .room-manage-card {
+      background-color: #18181c;
+      border: 1px solid #26262c;
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .btn-delete-room {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #ef4444;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-delete-room:hover {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .setting-item, .profile-card {
+      background-color: #1b1b1f;
+      border: 1px solid #26262c;
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .profile-avatar {
+      width: 60px;
+      height: 60px;
+      background-color: #f59e0b;
+      color: #121215;
+      font-size: 24px;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-add-room-orange {
+      background-color: #f59e0b;
+      color: #121215;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary-light {
+      background: #222228;
+      border: 1px solid #3f3f46;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background-color: #18181c;
+      border: 1px solid #2b2b32;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 440px;
+      padding: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </div>
+      SmartHome
+    </div>
+
+    <ul class="nav-menu">
+      <li class="nav-item active" data-target="view-home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Home
+      </li>
+      <li class="nav-item seb-nav" data-target="view-seb-pay">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        SEB Bill Pay
+      </li>
+      <li class="nav-item ai-nav" data-target="view-ai-settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><circle cx="12" cy="12" r="3"/></svg>
+        AI Engine
+      </li>
+      <li class="nav-item" data-target="view-eco">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.1 2 7 0 6-4.5 11-10 11z"/></svg>
+        Eco
+      </li>
+      <li class="nav-item" data-target="view-rooms">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Rooms
+      </li>
+      <li class="nav-item" data-target="view-account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Account
+      </li>
+      <li class="nav-item" data-target="view-settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Main View Area -->
+  <main class="main-content">
+
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view-section active">
+      <header class="header">
+        <h1 id="greeting-text">Welcome Back</h1>
+        <p id="home-subtext">4 appliances running across your home.</p>
+      </header>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span>Active Devices</span>
+          <h2 id="total-active-text">4 / 10</h2>
+        </div>
+        <div class="stat-card">
+          <span>Current Draw</span>
+          <h2 id="total-usage-text">3915<small style="font-size:18px; font-weight:normal;">W</small></h2>
+        </div>
+        <div class="stat-card" style="border-color: rgba(239, 68, 68, 0.4); cursor:pointer;" onclick="switchToSebView()">
+          <span style="color:#ef4444;">SEB Bill Due</span>
+          <h2 id="home-seb-bill-text" style="color:#ef4444;">RM 184.20</h2>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="analytics-card">
+        <div class="analytics-header">
+          <div class="analytics-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Energy Consumption History
+          </div>
+          <div class="timeframe-selector">
+            <button class="timeframe-btn active" onclick="setTimeframe('day')">Day</button>
+            <button class="timeframe-btn" onclick="setTimeframe('week')">Week</button>
+            <button class="timeframe-btn" onclick="setTimeframe('year')">Year</button>
+          </div>
+        </div>
+
+        <div class="analytics-summary">
+          <div class="summary-item">
+            <label>Total Usage</label>
+            <span id="summary-total-kwh">18.2 kWh</span>
+          </div>
+          <div class="summary-item">
+            <label>Average Draw</label>
+            <span id="summary-avg-watts">758 W</span>
+          </div>
+          <div class="summary-item">
+            <label>Est. Monthly Bill</label>
+            <span id="summary-est-cost" style="color: #ef4444;">RM 82.50</span>
+          </div>
+        </div>
+
+        <div class="bar-chart-container" id="bar-chart"></div>
+      </div>
+
+      <div class="section-label" id="rooms-count-label">ROOMS</div>
+      <div class="rooms-grid" id="home-rooms-container"></div>
+    </section>
+
+    <!-- 2. SARAWAK ENERGY (SEB CARES) BILL PAY VIEW -->
+    <section id="view-seb-pay" class="view-section">
+      <header class="header">
+        <h1 style="color:#ef4444; display:flex; align-items:center; gap:10px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Sarawak Energy (SEB Cares)
+        </h1>
+        <p>Direct electricity bill payment & meter monitoring for Syarikat SESCO Berhad</p>
+      </header>
+
+      <div class="seb-hero">
+        <div class="seb-logo-box">
+          <div style="width:52px; height:52px; border-radius:14px; background-color:#ef4444; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:22px;">
+            SEB
+          </div>
+          <div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <h2 style="font-size:24px; font-weight:800;">Syarikat SESCO Berhad</h2>
+              <span class="seb-badge">SEB Cares Linked</span>
+            </div>
+            <p style="font-size:14px; margin-top:2px;">Contract Account: <strong id="seb-contract-acc">1029384756</strong> (Tariff R - Domestic)</p>
+          </div>
+        </div>
+        <button onclick="triggerMeterSubmitModal()" class="btn-secondary-light">+ Submit Meter Reading</button>
+      </div>
+
+      <div class="seb-grid">
+        <div class="seb-card">
+          <div class="seb-card-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Current Bill Summary
+          </div>
+
+          <div class="seb-account-row">
+            <span>Billing Month</span>
+            <strong id="seb-bill-month">July 2026</strong>
+          </div>
+          <div class="seb-account-row">
+            <span>Due Date</span>
+            <strong id="seb-due-date" style="color:#d97706;">15 Aug 2026</strong>
+          </div>
+          <div class="seb-account-row">
+            <span>Latest Meter Reading</span>
+            <span>48,210 kWh</span>
+          </div>
+          <div class="seb-account-row">
+            <span>Current Amount Due</span>
+            <strong id="seb-amount-due-text" style="font-size:24px; color:#ef4444;">RM 184.20</strong>
+          </div>
+
+          <div style="margin-top:18px;">
+            <label style="font-size:13px; font-weight:700;">Select Payment Channel</label>
+            <div class="seb-method-selector">
+              <button class="seb-method-btn active" id="btn-pay-spay" onclick="selectPayMethod('spay')">SPay Global</button>
+              <button class="seb-method-btn" id="btn-pay-fpx" onclick="selectPayMethod('fpx')">FPX Online</button>
+              <button class="seb-method-btn" id="btn-pay-card" onclick="selectPayMethod('card')">Card Pay</button>
+            </div>
+          </div>
+
+          <button class="seb-pay-btn" id="seb-pay-action-btn" onclick="executeSebBillPayment()">Pay RM 184.20 Now</button>
+        </div>
+
+        <div class="seb-card">
+          <div class="seb-card-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            SEB Smart Auto-Pay & Options
+          </div>
+
+          <div class="ai-setting-row">
+            <div>
+              <div style="font-size:15px; font-weight:700;">SEB Cares Auto-Pay</div>
+              <div style="font-size:13px;">Automatically deduct bill via SPay Global</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="seb-autopay-toggle" onchange="toggleSebAutopay(this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="ai-setting-row">
+            <div>
+              <div style="font-size:15px; font-weight:700;">e-Bill Subscription</div>
+              <div style="font-size:13px;">Receive digital bills via email & SMS</div>
+            </div>
+            <span class="status-badge-paid">Subscribed</span>
+          </div>
+
+          <div class="ai-setting-row">
+            <div>
+              <div style="font-size:15px; font-weight:700;">High Bill Usage Warning</div>
+              <div style="font-size:13px;">Alert if monthly usage exceeds RM 200.00</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="seb-card">
+        <div style="font-size:17px; font-weight:800; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between;">
+          <span>Recent Payment Transactions</span>
+          <button onclick="downloadEbill()" style="background:none; border:none; color:#dc2626; font-size:14px; font-weight:700; cursor:pointer;">Download e-Bill PDF</button>
+        </div>
+
+        <table class="seb-history-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Bill Ref</th>
+              <th>Channel</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="seb-history-body">
+            <tr>
+              <td>12 Jul 2026</td>
+              <td>SEB-883921</td>
+              <td>SPay Global</td>
+              <td>RM 162.80</td>
+              <td><span class="status-badge-paid">Paid</span></td>
+            </tr>
+            <tr>
+              <td>14 Jun 2026</td>
+              <td>SEB-772109</td>
+              <td>FPX (Maybank)</td>
+              <td>RM 175.40</td>
+              <td><span class="status-badge-paid">Paid</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. AI SETTINGS HUB VIEW -->
+    <section id="view-ai-settings" class="view-section">
+      <header class="header">
+        <h1 style="color:#a78bfa; display:flex; align-items:center; gap:10px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><circle cx="12" cy="12" r="3"/></svg>
+          AI Intelligence Hub
+        </h1>
+        <p>Configure proactive automation, smart alerts, and neural options</p>
+      </header>
+
+      <div class="ai-hero" id="ai-hero-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <span class="seb-badge" style="background-color:rgba(139, 92, 246, 0.2); color:#a78bfa; border-color:#8b5cf6;">Neural Engine v2.4</span>
+            <h2 style="font-size:26px; font-weight:800; margin-top:8px;">Smart Neural Automation</h2>
+            <p style="font-size:15px; margin-top:4px;">Learns household routines and predicts optimal device power schedules.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="ai-master-toggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="ai-settings-grid">
+        <div class="ai-card">
+          <div class="ai-card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            Predictive Energy Savings
+          </div>
+          <div class="ai-setting-row">
+            <div>
+              <div style="font-size:15px; font-weight:700;">Auto-Power Off Unused Rooms</div>
+              <div style="font-size:13px;">Turns off devices after 15m idle</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="ai-setting-row">
+            <div>
+              <div style="font-size:15px; font-weight:700;">SEB Bill Spike Protection</div>
+              <div style="font-size:13px;">Auto-throttle high draw during peak tariff</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <div class="ai-card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            Automation Controls
+          </div>
+          <div class="ai-setting-row">
+            <div>
+              <div style="font-size:15px; font-weight:700;">AI Optimization Profile</div>
+              <div style="font-size:13px;">Aggressiveness level for power saving</div>
+            </div>
+            <select class="ai-select">
+              <option>Aggressive</option>
+              <option selected>Balanced</option>
+              <option>Conservative</option>
+            </select>
+          </div>
+          <div class="ai-setting-row">
+            <div>
+              <div style="font-size:15px; font-weight:700;">Voice Assistant Feedback</div>
+              <div style="font-size:13px;">Audio status updates for commands</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-console-card">
+        <div style="font-size:17px; font-weight:800; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Interactive AI Console Sandbox
+        </div>
+        
+        <div class="ai-chat-box" id="ai-chat-box">
+          <div class="chat-msg ai">Hello! I am your Smart Home AI Assistant. Try asking "what is my SEB bill?", "pay Sarawak energy bill", or "turn off bathroom".</div>
+        </div>
+
+        <form class="ai-input-row" onsubmit="handleAiChatSubmit(event)">
+          <input type="text" id="ai-chat-input" class="ai-input-field" placeholder="Type a command..." autocomplete="off">
+          <button type="submit" class="btn-ai-send">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. ECO VIEW WITH PULSE ANIMATION -->
+    <section id="view-eco" class="view-section">
+      <header class="header">
+        <h1 style="color:#10b981; display:flex; align-items:center; gap:10px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.1 2 7 0 6-4.5 11-10 11z"/></svg>
+          Eco Intelligence
+        </h1>
+        <p>Automated green optimization & energy reduction</p>
+      </header>
+
+      <div class="eco-hero" id="eco-banner-box">
+        <h2 style="font-size: 30px; font-weight: 800; text-align: center; margin-bottom: 8px;">Smart Eco Optimizer</h2>
+        <p style="text-align: center; max-width: 540px; margin: 0 auto 24px; font-size: 16px;">
+          Dynamically scales back wattage draw by 35% across active rooms to reduce your monthly SEB bill.
+        </p>
+
+        <div style="display:flex; align-items:center; justify-content:center; gap:16px;">
+          <span style="font-weight:800; font-size:16px; color:#10b981;" id="eco-status-text">Standby</span>
+          <label class="switch">
+            <input type="checkbox" id="eco-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="eco-impact-grid">
+        <div class="eco-impact-card">
+          <div style="font-size:13px; margin-bottom:6px; font-weight:700;">POWER SAVED</div>
+          <div id="eco-impact-watts" style="font-size:28px; font-weight:800; color:#10b981;">0 W</div>
+        </div>
+        <div class="eco-impact-card">
+          <div style="font-size:13px; margin-bottom:6px; font-weight:700;">EST. SEB SAVINGS</div>
+          <div id="eco-impact-cost" style="font-size:28px; font-weight:800; color:#10b981;">RM 0.00 / mo</div>
+        </div>
+        <div class="eco-impact-card">
+          <div style="font-size:13px; margin-bottom:6px; font-weight:700;">EST. CO₂ OFFSET</div>
+          <div id="eco-impact-co2" style="font-size:28px; font-weight:800; color:#10b981;">0.0 kg</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ROOMS VIEW (WITH DELETE ROOM BUTTON) -->
+    <section id="view-rooms" class="view-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+        <div>
+          <h1 style="font-size:32px; font-weight:800;">Rooms</h1>
+          <p>Manage individual room appliances</p>
+        </div>
+        <button class="btn-add-room-orange" onclick="openAddRoomModal()">+ Add Room</button>
+      </div>
+
+      <div class="rooms-manage-grid" id="rooms-manage-container"></div>
+    </section>
+
+    <!-- 6. ACCOUNT VIEW -->
+    <section id="view-account" class="view-section">
+      <header class="header">
+        <h1>Account & Profile</h1>
+        <p>Manage home setup and connected Sarawak Energy billing parameters</p>
+      </header>
+
+      <div class="profile-card">
+        <div style="display:flex; align-items:center; gap:18px;">
+          <div class="profile-avatar">AH</div>
+          <div>
+            <h2 style="font-size:20px; font-weight:800;">Alex's Residence</h2>
+            <p style="font-size:14px; font-weight:500;">Pro Home Plan • Sarawak Region (Miri)</p>
+          </div>
+        </div>
+        <span class="status-badge-paid">Active Gateway</span>
+      </div>
+
+      <div class="seb-card">
+        <div class="seb-card-title" style="color:#f59e0b;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Linked Utility Profile
+        </div>
+        <div class="seb-account-row">
+          <span>Electric Utility</span>
+          <strong>Syarikat SESCO Berhad (SEB)</strong>
+        </div>
+        <div class="seb-account-row">
+          <span>Contract Account Number</span>
+          <strong>1029384756</strong>
+        </div>
+        <div class="seb-account-row">
+          <span>Default Payment Method</span>
+          <strong>SPay Global e-Wallet</strong>
+        </div>
+        <div class="seb-account-row">
+          <span>Tariff Category</span>
+          <strong>Tariff R (Domestic)</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SETTINGS VIEW -->
+    <section id="view-settings" class="view-section">
+      <header class="header">
+        <h1>Settings</h1>
+        <p>System preferences</p>
+      </header>
+      <div class="setting-item">
+        <div>
+          <h3 style="font-size:18px; font-weight:700;">Dark Mode</h3>
+          <p style="margin-top:4px; font-size:14px;">App UI Theme</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="darkmode-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ADD ROOM MODAL -->
+  <div class="modal-overlay" id="addRoomModal">
+    <div class="modal-card">
+      <h3 style="font-size:22px; font-weight:800; margin-bottom:18px;">Add New Room</h3>
+      <div style="margin-bottom:16px;">
+        <label style="font-size:13px; display:block; margin-bottom:6px; font-weight:700;">Room Name</label>
+        <input type="text" id="new-room-name" class="ai-input-field" style="width:100%;" placeholder="e.g. Living Room">
+      </div>
+      <div style="margin-bottom:24px;">
+        <label style="font-size:13px; display:block; margin-bottom:6px; font-weight:700;">Base Wattage (W)</label>
+        <input type="number" id="new-room-watts" class="ai-input-field" style="width:100%;" placeholder="e.g. 1200">
+      </div>
+      <div style="display:flex; gap:12px;">
+        <button onclick="confirmAddRoom()" class="btn-add-room-orange" style="flex:1;">Add Room</button>
+        <button onclick="closeAddRoomModal()" class="btn-secondary-light">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEB PAYMENT PROCESSING MODAL -->
+  <div class="modal-overlay" id="sebPayModal">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:44px; margin-bottom:12px;">⚡</div>
+      <h3 style="font-size:22px; font-weight:800; margin-bottom:8px;" id="seb-modal-title">Processing Payment...</h3>
+      <p style="font-size:15px; margin-bottom:24px;" id="seb-modal-desc">Connecting to Sarawak Energy SEB Cares gateway via SPay Global...</p>
+      
+      <div id="seb-modal-actions">
+        <button onclick="confirmSebPaymentExecution()" class="seb-pay-btn" style="margin-top:0;">Confirm Payment (RM 184.20)</button>
+        <button onclick="closeSebPayModal()" style="background:none; border:none; margin-top:14px; cursor:pointer; font-size:14px; font-weight:700; color:inherit;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- APP STATE ---
+    let isEcoActive = false;
+    let selectedTimeframe = 'day'; 
+    let activePaymentMethod = 'spay';
+    let isSebBillPaid = false;
+    let currentBillAmount = 184.20;
+
+    let roomStates = {
+      bedroom: { id: 'bedroom', name: 'Bedroom', active: true, baseWatts: 115, count: 2, max: 2, appliances: ['Bedroom Light', 'Bedroom Fan'] },
+      bathroom: { id: 'bathroom', name: 'Bathroom', active: true, baseWatts: 3800, count: 2, max: 2, appliances: ['Washing Machine', 'Water Heater'] },
+      garage: { id: 'garage', name: 'Garage', active: false, baseWatts: 0, count: 0, max: 0, appliances: [] }
+    };
+
+    const timeframeConfigs = {
+      day: { labels: ['12am', '4am', '8am', '12pm', '4pm', '8pm'], baseRatios: [0.2, 0.15, 0.6, 0.85, 0.7, 1.0], hoursMultiplier: 24 },
+      week: { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], baseRatios: [0.75, 0.8, 0.7, 0.85, 0.9, 1.0, 0.65], hoursMultiplier: 168 },
+      year: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], baseRatios: [0.9, 0.85, 0.7, 0.65, 0.8, 0.95, 1.0, 0.95, 0.85, 0.7, 0.8, 0.9], hoursMultiplier: 8760 }
+    };
+
+    // Navigation Router
+    const navItems = document.querySelectorAll('.nav-item');
+    const viewSections = document.querySelectorAll('.view-section');
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        navItems.forEach(n => n.classList.remove('active'));
+        viewSections.forEach(v => v.classList.remove('active'));
+        item.classList.add('active');
+        document.getElementById(item.getAttribute('data-target')).classList.add('active');
+      });
+    });
+
+    function switchToSebView() {
+      navItems.forEach(n => n.classList.remove('active'));
+      viewSections.forEach(v => v.classList.remove('active'));
+      document.querySelector('.seb-nav').classList.add('active');
+      document.getElementById('view-seb-pay').classList.add('active');
+    }
+
+    // Add / Delete Room Handlers
+    function openAddRoomModal() {
+      document.getElementById('addRoomModal').classList.add('open');
+    }
+
+    function closeAddRoomModal() {
+      document.getElementById('addRoomModal').classList.remove('open');
+    }
+
+    function confirmAddRoom() {
+      const name = document.getElementById('new-room-name').value.trim();
+      const watts = parseInt(document.getElementById('new-room-watts').value) || 200;
+      if (!name) return;
+
+      const id = 'room-' + Date.now();
+      roomStates[id] = {
+        id: id,
+        name: name,
+        active: true,
+        baseWatts: watts,
+        count: 1,
+        max: 1,
+        appliances: [`${name} Main Power`]
+      };
+
+      document.getElementById('new-room-name').value = '';
+      document.getElementById('new-room-watts').value = '';
+      closeAddRoomModal();
+      renderApp();
+    }
+
+    function deleteRoom(roomId) {
+      if (confirm(`Are you sure you want to delete "${roomStates[roomId].name}"?`)) {
+        delete roomStates[roomId];
+        renderApp();
+      }
+    }
+
+    // Main Render Function
+    function renderApp() {
+      renderHomeRooms();
+      renderManageRooms();
+      updateDashboardStats();
+      renderEnergyAnalytics();
+      updateEcoImpactMetrics();
+      updateSebBillUI();
+    }
+
+    function renderHomeRooms() {
+      const container = document.getElementById('home-rooms-container');
+      container.innerHTML = '';
+
+      const roomsArray = Object.values(roomStates);
+      document.getElementById('rooms-count-label').innerText = `ROOMS — ${roomsArray.length}`;
+
+      if (roomsArray.length === 0) {
+        container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:30px; font-weight:600;">No rooms configured. Click 'Rooms' in the sidebar to add one!</div>`;
+        return;
+      }
+
+      roomsArray.forEach(room => {
+        const effectiveWatts = isEcoActive && room.active ? Math.round(room.baseWatts * 0.65) : room.baseWatts;
+        let appliancesHtml = room.appliances.length > 0 
+          ? room.appliances.map(app => `<li class="appliance-item">${app} <span class="status-dot ${room.active ? 'active' : ''}"></span></li>`).join('')
+          : `<div style="font-size: 14px; font-weight:600;">No appliances</div>`;
+
+        const card = document.createElement('div');
+        card.className = `home-room-card ${room.active ? 'active-room' : ''}`;
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div class="room-icon-box ${room.active ? '' : 'off'}">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              </div>
+              <label class="switch">
+                <input type="checkbox" onchange="toggleRoomState('${room.id}', this.checked)" ${room.active ? 'checked' : ''} ${room.max === 0 ? 'disabled' : ''}>
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="room-name">${room.name}</div>
+            ${room.max > 0 ? `
+              <div class="room-meta">
+                <span class="room-status-count ${room.active ? '' : 'off'}">${room.active ? room.count : 0} / ${room.max} on</span>
+                ${room.active ? `<span class="room-wattage" style="color: ${isEcoActive ? (document.body.classList.contains('light-mode') ? '#059669' : '#10b981') : (document.body.classList.contains('light-mode') ? '#d97706' : '#f59e0b')};">⚡ ${effectiveWatts}W</span>` : ''}
+              </div>
+            ` : ''}
+          </div>
+          <ul class="appliance-list">${appliancesHtml}</ul>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderManageRooms() {
+      const container = document.getElementById('rooms-manage-container');
+      container.innerHTML = '';
+
+      const roomsArray = Object.values(roomStates);
+      if (roomsArray.length === 0) {
+        container.innerHTML = `<div style="grid-column: 1/-1; padding:20px; font-weight:600;">No rooms found.</div>`;
+        return;
+      }
+
+      roomsArray.forEach(room => {
+        const card = document.createElement('div');
+        card.className = 'room-manage-card';
+        card.innerHTML = `
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:44px; height:44px; background:${document.body.classList.contains('light-mode') ? '#e2e8f0' : '#222228'}; border-radius:12px; display:flex; align-items:center; justify-content:center; color:${isEcoActive ? '#10b981' : '#f59e0b'};">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:16px;">${room.name}</div>
+              <div style="font-size:13px; font-weight:600;">${room.max} appliances • ${room.baseWatts}W</div>
+            </div>
+          </div>
+          <button class="btn-delete-room" onclick="deleteRoom('${room.id}')" title="Delete Room">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Delete
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function calculateCurrentWatts() {
+      let rawWatts = 0;
+      Object.values(roomStates).forEach(room => { if (room.active) rawWatts += room.baseWatts; });
+      return isEcoActive ? Math.round(rawWatts * 0.65) : rawWatts;
+    }
+
+    function updateDashboardStats() {
+      let totalActive = 0, totalMax = 0;
+      const currentWatts = calculateCurrentWatts();
+
+      Object.values(roomStates).forEach(room => {
+        totalMax += room.max;
+        if (room.active) totalActive += room.count;
+      });
+
+      document.getElementById('total-active-text').innerText = `${totalActive} / ${totalMax}`;
+      document.getElementById('total-usage-text').innerHTML = `${currentWatts}<small style="font-size:18px; font-weight:normal;">W</small>`;
+      
+      if (!document.body.classList.contains('light-mode')) {
+        document.getElementById('total-usage-text').style.color = isEcoActive ? '#10b981' : '#ffffff';
+      } else {
+        document.getElementById('total-usage-text').style.color = isEcoActive ? '#059669' : '#020617';
+      }
+    }
+
+    function updateSebBillUI() {
+      const homeBillText = document.getElementById('home-seb-bill-text');
+      const dueText = document.getElementById('seb-amount-due-text');
+      const payBtn = document.getElementById('seb-pay-action-btn');
+
+      if (isSebBillPaid) {
+        homeBillText.innerText = "RM 0.00 (Paid)";
+        homeBillText.style.color = "#10b981";
+        dueText.innerText = "RM 0.00";
+        dueText.style.color = "#10b981";
+        payBtn.innerText = "Bill Fully Settled";
+        payBtn.disabled = true;
+      } else {
+        homeBillText.innerText = `RM ${currentBillAmount.toFixed(2)}`;
+        homeBillText.style.color = "#ef4444";
+        dueText.innerText = `RM ${currentBillAmount.toFixed(2)}`;
+        dueText.style.color = "#ef4444";
+        payBtn.innerText = `Pay RM ${currentBillAmount.toFixed(2)} Now via ${activePaymentMethod.toUpperCase()}`;
+        payBtn.disabled = false;
+      }
+    }
+
+    function selectPayMethod(method) {
+      activePaymentMethod = method;
+      document.querySelectorAll('.seb-method-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`btn-pay-${method}`).classList.add('active');
+      updateSebBillUI();
+    }
+
+    function executeSebBillPayment() {
+      if (isSebBillPaid) return;
+      document.getElementById('sebPayModal').classList.add('open');
+    }
+
+    function closeSebPayModal() {
+      document.getElementById('sebPayModal').classList.remove('open');
+    }
+
+    function confirmSebPaymentExecution() {
+      const modalDesc = document.getElementById('seb-modal-desc');
+      const modalTitle = document.getElementById('seb-modal-title');
+      const modalActions = document.getElementById('seb-modal-actions');
+
+      modalTitle.innerText = "Processing SEB Payment...";
+      modalDesc.innerText = `Authorizing RM ${currentBillAmount.toFixed(2)} transaction via ${activePaymentMethod.toUpperCase()}...`;
+      modalActions.style.display = "none";
+
+      setTimeout(() => {
+        isSebBillPaid = true;
+        modalTitle.innerText = "Payment Successful!";
+        modalDesc.innerText = "Receipt #SEB-992104 logged in your Sarawak Energy SEB Cares account.";
+
+        const historyBody = document.getElementById('seb-history-body');
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+          <td>Today</td>
+          <td>SEB-992104</td>
+          <td>${activePaymentMethod === 'spay' ? 'SPay Global' : activePaymentMethod.toUpperCase()}</td>
+          <td>RM ${currentBillAmount.toFixed(2)}</td>
+          <td><span class="status-badge-paid">Paid</span></td>
+        `;
+        historyBody.insertBefore(newRow, historyBody.firstChild);
+
+        renderApp();
+
+        setTimeout(() => {
+          closeSebPayModal();
+          modalActions.style.display = "block";
+        }, 1500);
+      }, 1200);
+    }
+
+    function toggleSebAutopay(enabled) {
+      alert(enabled ? "SEB Auto-Pay enabled! Future electricity bills will auto-deduct via SPay Global." : "SEB Auto-Pay disabled.");
+    }
+
+    function triggerMeterSubmitModal() {
+      const reading = prompt("Enter current Sarawak Energy meter reading (kWh):", "48210");
+      if (reading) {
+        alert(`Meter reading ${reading} kWh successfully submitted to SEB Cares!`);
+      }
+    }
+
+    function downloadEbill() {
+      alert("Downloading official SESCO e-Bill (PDF)...");
+    }
+
+    function renderEnergyAnalytics() {
+      const config = timeframeConfigs[selectedTimeframe];
+      const currentWatts = calculateCurrentWatts();
+      const effectiveAvgWatts = currentWatts > 0 ? Math.round(currentWatts * 0.85) : 0;
+      const totalKwh = ((effectiveAvgWatts * config.hoursMultiplier) / 1000).toFixed(1);
+
+      document.getElementById('summary-total-kwh').innerText = `${totalKwh} kWh`;
+      document.getElementById('summary-avg-watts').innerText = `${effectiveAvgWatts} W`;
+      document.getElementById('summary-est-cost').innerText = `RM ${(totalKwh * 0.28).toFixed(2)}`;
+
+      const chartContainer = document.getElementById('bar-chart');
+      chartContainer.innerHTML = '';
+
+      config.labels.forEach((label, idx) => {
+        const barHeightPercent = currentWatts > 0 ? Math.max(12, Math.round(config.baseRatios[idx] * 100)) : 8;
+        const group = document.createElement('div');
+        group.className = 'bar-group';
+        group.innerHTML = `
+          <div class="bar-track"><div class="bar-fill ${isEcoActive ? 'eco-mode' : ''}" style="height: ${barHeightPercent}%;"></div></div>
+          <span class="bar-label">${label}</span>
+        `;
+        chartContainer.appendChild(group);
+      });
+    }
+
+    function updateEcoImpactMetrics() {
+      let rawWatts = 0;
+      Object.values(roomStates).forEach(room => { if (room.active) rawWatts += room.baseWatts; });
+      const savedWatts = isEcoActive ? Math.round(rawWatts * 0.35) : 0;
+
+      document.getElementById('eco-impact-watts').innerText = `${savedWatts} W`;
+      document.getElementById('eco-impact-cost').innerText = `RM ${((savedWatts * 24 * 30 / 1000) * 0.28).toFixed(2)} / mo`;
+      document.getElementById('eco-impact-co2').innerText = `${((savedWatts * 24 * 7 / 1000) * 0.85).toFixed(1)} kg`;
+    }
+
+    function setTimeframe(tf) {
+      selectedTimeframe = tf;
+      document.querySelectorAll('.timeframe-btn').forEach(btn => btn.classList.toggle('active', btn.innerText.toLowerCase() === tf));
+      renderEnergyAnalytics();
+    }
+
+    function toggleRoomState(roomId, isChecked) {
+      if (roomStates[roomId]) {
+        roomStates[roomId].active = isChecked;
+        renderApp();
+      }
+    }
+
+    // AI Console Handlers
+    function handleAiChatSubmit(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('ai-chat-input');
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      appendChatMessage(text, 'user');
+      inputEl.value = '';
+
+      setTimeout(() => {
+        processAiCommand(text);
+      }, 500);
+    }
+
+    function appendChatMessage(text, sender) {
+      const chatBox = document.getElementById('ai-chat-box');
+      const msg = document.createElement('div');
+      msg.className = `chat-msg ${sender}`;
+      msg.innerText = text;
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function processAiCommand(command) {
+      const cmd = command.toLowerCase();
+
+      if (cmd.includes("seb") || cmd.includes("bill") || cmd.includes("electricity") || cmd.includes("sarawak energy")) {
+        if (cmd.includes("pay")) {
+          if (isSebBillPaid) {
+            appendChatMessage("Your Sarawak Energy bill is already fully settled!", "ai");
+          } else {
+            switchToSebView();
+            executeSebBillPayment();
+            appendChatMessage(`Opening Sarawak Energy bill payment portal for RM ${currentBillAmount.toFixed(2)}...`, "ai");
+          }
+        } else {
+          appendChatMessage(`Your current Sarawak Energy bill is RM ${isSebBillPaid ? "0.00 (Paid)" : currentBillAmount.toFixed(2) + " due on 15 Aug 2026."}`, "ai");
+        }
+      } else if (cmd.includes("eco")) {
+        isEcoActive = true;
+        document.getElementById('eco-toggle').checked = true;
+        document.getElementById('eco-banner-box').classList.add('active');
+        document.getElementById('eco-status-text').innerText = "Active";
+        renderApp();
+        appendChatMessage("Green Eco Mode enabled! Energy usage scaled down by 35%.", "ai");
+      } else {
+        appendChatMessage(`Acknowledged command: "${command}". SEB metrics & power parameters synced.`, "ai");
+      }
+    }
+
+    // ECO Mode Toggle Event Listener
+    document.getElementById('eco-toggle').addEventListener('change', (e) => {
+      isEcoActive = e.target.checked;
+      const heroBanner = document.getElementById('eco-banner-box');
+      const statusText = document.getElementById('eco-status-text');
+
+      if (isEcoActive) {
+        heroBanner.classList.add('active');
+        statusText.innerText = "Active";
+      } else {
+        heroBanner.classList.remove('active');
+        statusText.innerText = "Standby";
+      }
+      renderApp();
+    });
+
+    document.getElementById('darkmode-toggle').addEventListener('change', (e) => {
+      document.body.classList.toggle('light-mode', !e.target.checked);
+      renderApp();
+    });
+
+    // Launch App
+    renderApp();
+  </script>
+</body>
+</html>
